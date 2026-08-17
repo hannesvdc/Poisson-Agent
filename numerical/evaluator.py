@@ -1,0 +1,20 @@
+import numpy as np
+from models import PDEModel
+from setup import Solution, Evaluation
+
+def evaluateErrorNorm( problem: PDEModel, solution: Solution ):
+    u = np.asarray( solution.u )
+    x = np.asarray( solution.x )
+    t = solution.t
+
+    exact = 0.0 * u
+    for n, tn in enumerate(t):
+        exact[n,:] = problem.exact_solution( x, tn )
+
+    # Compute all errors
+    error = u - exact
+    max_error = np.max( np.abs(error) )
+
+    return Evaluation( max_error=max_error, 
+                       cfl=solution.cfl, 
+                       runtime_seconds=solution.runtime_seconds )
