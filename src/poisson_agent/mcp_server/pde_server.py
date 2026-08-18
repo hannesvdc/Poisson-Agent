@@ -1,10 +1,10 @@
 from fastmcp import FastMCP
 from uuid import uuid4
 
-from numerical.models import SineDecay, ManufacturedSine, GaussianDiffusion, PDEModel
-from numerical.setup import SolverConfig, Evaluation
-from numerical.solver import solvePDE
-from numerical.evaluator import evaluateErrorNorm
+from poisson_agent.numerical.models import SineDecay, ManufacturedSine, GaussianDiffusion, PDEModel
+from poisson_agent.numerical.setup import SolverConfig, Evaluation
+from poisson_agent.numerical.solver import solvePDE
+from poisson_agent.numerical.evaluator import evaluateErrorNorm
 
 mcp = FastMCP( "PDE Solver" )
 solutions = {}

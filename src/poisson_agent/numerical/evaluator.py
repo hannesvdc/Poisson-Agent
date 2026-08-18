@@ -1,6 +1,6 @@
 import numpy as np
-from models import PDEModel
-from setup import Solution, Evaluation
+from poisson_agent.numerical.models import PDEModel
+from poisson_agent.numerical.setup import Solution, Evaluation
 
 def evaluateErrorNorm( problem: PDEModel, solution: Solution ):
     u = np.asarray( solution.u )

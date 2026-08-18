@@ -38,3 +38,4 @@ class Evaluation(BaseModel):
     max_error: float | None = None
     cfl: float
     runtime_seconds: float
+

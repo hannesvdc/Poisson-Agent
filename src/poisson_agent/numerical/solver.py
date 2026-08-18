@@ -1,8 +1,8 @@
 import time
 import numpy as np
 
-from models import PDEModel
-from setup import SolverConfig, Solution
+from poisson_agent.numerical.models import PDEModel
+from poisson_agent.numerical.setup import SolverConfig, Solution
 
 def solvePDE( problem: PDEModel, config: SolverConfig ) -> Solution:
     start = time.perf_counter()
