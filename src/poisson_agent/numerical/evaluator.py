@@ -1,3 +1,4 @@
+import sys
 import numpy as np
 from poisson_agent.numerical.models import PDEModel
 from poisson_agent.numerical.setup import Solution, Evaluation
@@ -13,7 +14,10 @@ def evaluateErrorNorm( problem: PDEModel, solution: Solution ):
 
     # Compute all errors
     error = u - exact
-    max_error = np.max( np.abs(error) )
+    if not np.all(np.isfinite(error)):
+        max_error = sys.float_info.max # pydantic and json do not like "inf" or NaN
+    else:
+        max_error = float(np.max(np.abs(error)))
 
     return Evaluation( max_error=max_error, 
                        cfl=solution.cfl, 

@@ -35,7 +35,7 @@ class Evaluation(BaseModel):
     Evaluation of numerical PDE solution. For now it just contains the max. absolute error
     over the space x time grid, as well as the cfl number and the total runtime.
     """
-    max_error: float | None = None
+    max_error: float
     cfl: float
     runtime_seconds: float
 
