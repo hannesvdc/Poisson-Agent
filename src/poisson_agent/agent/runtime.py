@@ -37,7 +37,7 @@ async def run_agent( provider: LLMProvider,
     print("-" * 90)
 
     # Iterate for a max number of steps. Interesting numerics!
-    for iter in range(max_iterations):
+    while experiment < max_iterations:
 
         # Ask the LLM what to do
         response = await provider.generate( messages=messages, tools=tools )
@@ -66,13 +66,12 @@ async def run_agent( provider: LLMProvider,
         # Execute the requested tool calls
         for call in response.tool_calls:
 
+            result = await mcp_client.call_tool( call.name, call.arguments )
+
             if call.name == "solve_pde":
                 pending_action = extract_action( response.text )
                 pending_config = call.arguments["config"]
-
-            result = await mcp_client.call_tool( call.name, call.arguments )
-
-            if call.name == "evaluate_solution":
+            elif call.name == "evaluate_solution":
                 experiment += 1
                 evaluation = extract_evaluation(result)
 
